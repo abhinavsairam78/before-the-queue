@@ -1,0 +1,28 @@
+name: Smoke test
+on:
+  push:
+  pull_request:
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript and conversation flow
+        run: |
+          node --check app.js
+          node tests/flow.test.js
+          python tests/markup_check.py
+      - name: Start the submitted app
+        run: docker compose up -d
+      - name: Check the declared port serves the app
+        run: |
+          curl --fail --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000/ -o /tmp/home.html
+          grep -q 'Before the Queue' /tmp/home.html
+          curl --fail http://localhost:3000/app.js -o /tmp/app.js
+      - name: Stop the app
+        if: always()
+        run: docker compose down

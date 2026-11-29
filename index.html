@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Before the Queue helps first-time hospital visitors practise what to ask at the information desk, in their own words.">
+  <title>Before the Queue | Practise your first hospital conversation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Before the Queue home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">Before the Queue<small>HOSPITAL VISIT REHEARSAL</small></span></a>
+      <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#boundaries">What it can do</a></nav>
+      <button class="header-action" id="header-start" type="button">Begin a practice run <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="home" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FOR THE MOMENT BEFORE YOU ARRIVE</p>
+        <h1 id="hero-heading">Walk in knowing <em>what to ask.</em></h1>
+        <p class="hero-description">A referral slip can be hard to explain at a busy hospital desk. Say why you are visiting, check what we heard, and practise a clear first question.</p>
+        <div class="hero-actions"><button class="primary" id="start" type="button">Start a practice run <span aria-hidden="true">↗</span></button><span>Free · About 2 minutes</span></div>
+        <p class="hero-detail"><span class="detail-dot" aria-hidden="true"></span> Speak in English, Hindi, or Tamil. Typing works too.</p>
+      </div>
+      <div class="preview" aria-label="Example of a practice script">
+        <div class="preview-top"><span>EXAMPLE PRACTICE CARD</span><span class="preview-index">01 / 03</span></div>
+        <div class="preview-main"><p class="preview-kicker">AT THE INFORMATION DESK</p><p class="preview-quote">“I have a referral for dermatology. Could you tell me where I should ask first?”</p><div class="preview-rule"></div><div class="preview-caption"><span class="caption-icon" aria-hidden="true">↺</span><p><strong>Say it your way. Hear it back.</strong><br>The final line is yours to replay before you reach the desk.</p></div></div>
+        <div class="preview-footer"><span>BEFORE THE QUEUE</span><span>VOICE REHEARSAL, NOT HOSPITAL DIRECTIONS</span></div>
+      </div>
+    </section>
+    <section class="process" id="how-it-works" aria-labelledby="process-heading"><div class="wrap process-inner"><div class="section-intro"><p class="eyebrow">ONE SMALL PRACTICE RUN</p><h2 id="process-heading">From an uncertain slip to a clear question.</h2></div><ol class="steps"><li><span class="step-number">01</span><h3>Describe your visit</h3><p>Tell the guide what your referral says or which test you are visiting for.</p></li><li><span class="step-number">02</span><h3>Check what it heard</h3><p>Confirm the words on screen, or correct the part that was misheard.</p></li><li><span class="step-number">03</span><h3>Practise the question</h3><p>Try asking at the desk, then replay a short line you can use when you arrive.</p></li></ol></div></section>
+    <section class="boundaries wrap" id="boundaries" aria-labelledby="boundary-heading"><div class="boundary-symbol" aria-hidden="true">i</div><div><p class="eyebrow">A CLEAR LIMIT</p><h2 id="boundary-heading">The guide helps you ask. Hospital staff confirm the answer.</h2><p>Counter locations and procedures change. This prototype does not give live directions, book appointments, or provide medical advice.</p></div><button class="text-action" id="bottom-start" type="button">Try the rehearsal <span aria-hidden="true">↗</span></button></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>Before the Queue</span><span>Built for a more confident first conversation · 2026</span></div></footer>
+  <div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="session-title"><div class="panel"><div class="panel-header"><div><p class="eyebrow">BEFORE THE QUEUE</p><h2 id="session-title">Practice room</h2></div><button class="icon-button" id="close" type="button" aria-label="Close practice room">×</button></div><div class="session-progress"><div class="progress-meta"><span id="step-label">STEP 1 OF 4</span><label for="language">Language <select id="language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="ta-IN">தமிழ்</option></select></label></div><div class="progress-track"><div id="progress"></div></div></div><div class="panel-body"><div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions"></div><div class="controls"><div class="mic-line"><button class="mic-button" id="mic" type="button" aria-label="Start microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"></path></svg></button><div class="mic-copy"><strong id="mic-status">Tap to speak</strong><small id="mic-hint">You can also type below</small></div><button class="secondary" id="replay" type="button">↺&nbsp; Replay question</button></div><form id="answer-form" class="answer"><label class="sr-only" for="answer">Your answer</label><input id="answer" autocomplete="off" maxlength="500" placeholder="Or type your answer here…"><button type="submit" aria-label="Send answer">Send <span aria-hidden="true">↗</span></button></form><div class="quick" id="quick" aria-label="Suggested responses"></div></div></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
