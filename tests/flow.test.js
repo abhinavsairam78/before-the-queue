@@ -34,8 +34,11 @@ const document = {
   body: { style: {} }, activeElement: elements.start,
   getElementById: id => elements[id], createElement: () => new Element()
 };
-const window = { SpeechRecognition: null, webkitSpeechRecognition: null };
-const context = { document, window, navigator: {}, console };
+const spoken = [];
+const speechSynthesis = { cancel() {}, speak(utterance) { spoken.push(utterance.text); } };
+class SpeechSynthesisUtterance { constructor(text) { this.text = text; } }
+const window = { SpeechRecognition: null, webkitSpeechRecognition: null, speechSynthesis };
+const context = { document, window, speechSynthesis, SpeechSynthesisUtterance, navigator: {}, console };
 vm.runInNewContext(fs.readFileSync(appFile, 'utf8'), context);
 
 const send = value => {
@@ -54,9 +57,10 @@ assert.match(elements.conversation.textContent, /I have a dermatology referral/)
 assert.match(elements.conversation.textContent, /I have a referral slip and ID/);
 assert.match(elements.conversation.textContent, /Could you please tell me where I should ask first/);
 assert.equal(elements.progress.style.width, '100%');
+assert.match(spoken.at(-1), /Could you please tell me where I should ask first/);
 elements.quick.children[2].click();
 assert.equal(elements.progress.style.width, '25%');
-console.log('PASS: correction, documents, practice, final script, restart');
+console.log('PASS: correction, documents, practice, spoken final script, restart');
 
 const html = fs.readFileSync(htmlFile, 'utf8');
 for (const id of Object.keys(elements)) assert(html.includes(`id="${id}"`), `Missing HTML element: ${id}`);

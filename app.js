@@ -122,9 +122,9 @@
     }
     if (state === 'final') {
       finalScript = t().script(visit, documents);
-      ask(t().final);
+      addMessage(t().final);
       ask(finalScript);
-      ask(t().unknown);
+      addMessage(t().unknown, 'note');
       setQuick([[t().replay, () => speak(finalScript)], [t().copy, copyScript], [t().again, reset]]);
     }
     if (state === 'final') ui.quick.querySelectorAll('button')[0]?.focus();
